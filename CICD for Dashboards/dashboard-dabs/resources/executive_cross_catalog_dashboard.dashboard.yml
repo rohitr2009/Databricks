@@ -1,0 +1,6 @@
+resources:
+  dashboards:
+    executive_cross_catalog_dashboard:
+      display_name: "Executive Cross-Catalog Dashboard"
+      warehouse_id: ${var.warehouse_id}
+      file_path: ../src/executive_cross_catalog_dashboard.lvdash.json

@@ -1,0 +1,55 @@
+bundle:
+  name: dashboard-dabs
+
+variables:
+  dashboard_catalog:
+    description: "Catalog hosting the dashboard views"
+    default: sales_dev_catalog
+  dashboard_schema:
+    description: "Schema(s) containing dashboard views"
+    default: dashboard_views
+  warehouse_id:
+    description: "SQL Warehouse ID"
+
+include:
+  - resources/*.yml
+
+sync:
+  exclude:
+    - src/*.lvdash.json
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://<your-dev-workspace>.cloud.databricks.com
+    variables:
+      dashboard_catalog: sales_dev_catalog
+      dashboard_schema: dashboard_views
+      warehouse_id: "<your-dev-warehouse-id>"
+    run_as:
+      service_principal_name: "<your-dev-sp-application-id>"
+
+  qa:
+    workspace:
+      host: https://<your-qa-workspace>.cloud.databricks.com
+      root_path: /Workspace/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      dashboard_catalog: sales_qa_catalog
+      dashboard_schema: dashboard_views
+      warehouse_id: "<your-qa-warehouse-id>"
+    run_as:
+      service_principal_name: "<your-qa-sp-application-id>"
+
+  prod:
+    mode: production
+    workspace:
+      host: https://<your-prod-workspace>.cloud.databricks.com
+      root_path: /Workspace/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      dashboard_catalog: sales_pd_catalog
+      dashboard_schema: dashboard_views
+      warehouse_id: "<your-prod-warehouse-id>"
+    run_as:
+      service_principal_name: "<your-prod-sp-application-id>"
